@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTC Analytics Dashboard - Performance Overview</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-label {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+        
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+        
+        .kpi-change {
+            font-size: 0.9em;
+        }
+        
+        .change-positive {
+            color: #27ae60;
+        }
+        
+        .change-negative {
+            color: #e74c3c;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e3c72;
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .insights-box {
+            background: #e8f4f8;
+            border-left: 4px solid #1e3c72;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .insight-title {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .insight-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insight-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .insight-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .route-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .route-badge {
+            background: #1e3c72;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .route-badge:hover {
+            background: #2a5298;
+        }
+        
+        .route-badge.active {
+            background: #27ae60;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>🚇 TTC Analytics Dashboard</h1>
+            <p class="subtitle">Real-time Performance Insights & Ridership Analytics</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">⏱️</div>
+                <div class="kpi-label">On-Time Performance</div>
+                <div class="kpi-value">87.3%</div>
+                <div class="change-positive">▲ 2.3% vs last month</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-label">Daily Ridership</div>
+                <div class="kpi-value">1.2M</div>
+                <div class="change-positive">▲ 1.5% vs last month</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-icon">⚠️</div>
+                <div class="kpi-label">Average Delay</div>
+                <div class="kpi-value">6.2 min</div>
+                <div class="change-negative">▼ 1.8 min improvement</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-icon">✅</div>
+                <div class="kpi-label">Service Reliability</div>
+                <div class="kpi-value">96.5%</div>
+                <div class="change-positive">▲ 0.5% vs last month</div>
+            </div>
+        </div>
+        
+        <!-- Performance Trend -->
+        <div class="card">
+            <h2 class="card-title">On-Time Performance Trend (Last 90 Days)</h2>
+            <div id="performanceChart"></div>
+            <div class="insights-box">
+                <div class="insight-title">Key Insights:</div>
+                <ul class="insight-list">
+                    <li>On-time performance has improved steadily over the past 3 months</li>
+                    <li>Weekends show consistently better performance than weekdays</li>
+                    <li>Peak improvement observed after infrastructure upgrades in September</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Route Comparison -->
+        <div class="card">
+            <h2 class="card-title">Performance by Route</h2>
+            <div class="route-badges">
+                <span class="route-badge active">All Routes</span>
+                <span class="route-badge">Line 1</span>
+                <span class="route-badge">Line 2</span>
+                <span class="route-badge">Streetcars</span>
+                <span class="route-badge">Buses</span>
+            </div>
+            <div id="routeComparisonChart"></div>
+        </div>
+        
+        <!-- Ridership Analysis -->
+        <div class="card">
+            <h2 class="card-title">Ridership Analytics</h2>
+            <div class="chart-row">
+                <div>
+                    <h3 style="margin-bottom: 15px; color: #1e3c72;">Daily Ridership Trend</h3>
+                    <div id="ridershipChart"></div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px; color: #1e3c72;">Peak Hour Utilization</h3>
+                    <div id="peakHoursChart"></div>
+                </div>
+            </div>
+            <div class="insights-box" style="margin-top: 30px;">
+                <div class="insight-title">Ridership Insights:</div>
+                <ul class="insight-list">
+                    <li>Ridership has recovered to 85% of pre-pandemic levels</li>
+                    <li>Peak hours (7-9 AM, 5-7 PM) account for 45% of daily ridership</li>
+                    <li>Weekend ridership growing faster than weekday commuter traffic</li>
+                    <li>Line 1 carries 40% of all subway passengers</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Delays Analysis -->
+        <div class="card">
+            <h2 class="card-title">Delay Analysis</h2>
+            <div id="delayChart"></div>
+            <div class="insights-box">
+                <div class="insight-title">Top Delay Causes:</div>
+                <ul class="insight-list">
+                    <li><strong>Signal Issues:</strong> 32% of delays (priority maintenance target)</li>
+                    <li><strong>Passenger Assistance:</strong> 24% of delays</li>
+                    <li><strong>Weather:</strong> 18% of delays (seasonal variation)</li>
+                    <li><strong>Mechanical Issues:</strong> 15% of delays</li>
+                    <li><strong>Other:</strong> 11% of delays</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Recommendations -->
+        <div class="card">
+            <h2 class="card-title">Executive Summary & Recommendations</h2>
+            <div style="padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="color: #1e3c72; margin-bottom: 15px;">Performance Highlights</h3>
+                <ul class="insight-list">
+                    <li>Overall system performance is <strong>strong at 87.3%</strong> on-time rate</li>
+                    <li>Ridership recovery continues with <strong>1.2M daily passengers</strong></li>
+                    <li>Service reliability exceeds target at <strong>96.5%</strong></li>
+                </ul>
+                
+                <h3 style="color: #1e3c72; margin: 20px 0 15px;">Priority Actions</h3>
+                <ul class="insight-list">
+                    <li>Address signal infrastructure issues to reduce top cause of delays (32%)</li>
+                    <li>Increase service frequency during peak hours to handle growing demand</li>
+                    <li>Implement predictive maintenance to prevent mechanical delays</li>
+                    <li>Enhance real-time communication during service disruptions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>Interactive Dashboard Created by Daniel S. Demoz</strong></p>
+        <p>Data Science & AI Consultant | Business Intelligence Specialist</p>
+        <p style="margin-top: 15px;">
+            <a href="https://www.linkedin.com/in/daniel-s-demoz" target="_blank">LinkedIn</a> | 
+            <a href="mailto:brukd.consultant@gmail.com">Email</a> | 
+            <a href="https://github.com/DanielDemoz/interactive-transit-dashboard" target="_blank">GitHub</a>
+        </p>
+        <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+            This is a static demo. Full interactive dashboard available via Python Dash application.
+        </p>
+    </footer>
+    
+    <script>
+        // Performance Trend Chart
+        const dates = [];
+        const performance = [];
+        for (let i = 90; i >= 0; i--) {
+            const date = new Date();
+            date.setDate(date.getDate() - i);
+            dates.push(date.toISOString().split('T')[0]);
+            performance.push(82 + Math.random() * 10 + (90 - i) * 0.05);
+        }
+        
+        const performanceData = [{
+            x: dates,
+            y: performance,
+            type: 'scatter',
+            mode: 'lines',
+            line: {
+                color: '#1e3c72',
+                width: 3
+            },
+            fill: 'tozeroy',
+            fillcolor: 'rgba(30, 60, 114, 0.1)'
+        }];
+        
+        const performanceLayout = {
+            xaxis: {title: 'Date'},
+            yaxis: {title: 'On-Time %', range: [75, 100]},
+            height: 400,
+            margin: {t: 20}
+        };
+        
+        Plotly.newPlot('performanceChart', performanceData, performanceLayout, {responsive: true});
+        
+        // Route Comparison Chart
+        const routeData = [{
+            x: ['Line 1<br>(Yonge-University)', 'Line 2<br>(Bloor-Danforth)', 'Line 4<br>(Sheppard)', '504 King<br>Streetcar', '510 Spadina<br>Streetcar', 'Bus Routes'],
+            y: [91, 88, 93, 82, 84, 85],
+            type: 'bar',
+            marker: {
+                color: ['#e74c3c', '#27ae60', '#f39c12', '#3498db', '#9b59b6', '#34495e'],
+                line: {
+                    color: '#333',
+                    width: 1
+                }
+            },
+            text: ['91%', '88%', '93%', '82%', '84%', '85%'],
+            textposition: 'outside'
+        }];
+        
+        const routeLayout = {
+            xaxis: {title: ''},
+            yaxis: {title: 'On-Time Performance (%)', range: [0, 100]},
+            height: 400,
+            margin: {t: 20, b: 80}
+        };
+        
+        Plotly.newPlot('routeComparisonChart', routeData, routeLayout, {responsive: true});
+        
+        // Ridership Trend
+        const ridershipDates = dates.slice(-30);
+        const ridership = ridershipDates.map((d, i) => {
+            const baseValue = 1200000;
+            const dayOfWeek = new Date(d).getDay();
+            const weekendReduction = (dayOfWeek === 0 || dayOfWeek === 6) ? -300000 : 0;
+            return baseValue + weekendReduction + (Math.random() - 0.5) * 100000;
+        });
+        
+        const ridershipData = [{
+            x: ridershipDates,
+            y: ridership,
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: {color: '#27ae60', width: 2},
+            marker: {size: 6}
+        }];
+        
+        const ridershipLayout = {
+            xaxis: {title: ''},
+            yaxis: {title: 'Passengers'},
+            height: 300,
+            margin: {t: 10}
+        };
+        
+        Plotly.newPlot('ridershipChart', ridershipData, ridershipLayout, {responsive: true});
+        
+        // Peak Hours Chart
+        const peakData = [{
+            labels: ['Peak Hours', 'Off-Peak'],
+            values: [45, 55],
+            type: 'pie',
+            marker: {
+                colors: ['#e74c3c', '#95a5a6']
+            },
+            textinfo: 'label+percent',
+            hole: 0.4
+        }];
+        
+        const peakLayout = {
+            height: 300,
+            margin: {t: 10, b: 10},
+            showlegend: false
+        };
+        
+        Plotly.newPlot('peakHoursChart', peakData, peakLayout, {responsive: true});
+        
+        // Delay Causes Chart
+        const delayData = [{
+            x: ['Signal Issues', 'Passenger<br>Assistance', 'Weather', 'Mechanical', 'Other'],
+            y: [32, 24, 18, 15, 11],
+            type: 'bar',
+            marker: {
+                color: ['#e74c3c', '#f39c12', '#3498db', '#9b59b6', '#95a5a6']
+            },
+            text: ['32%', '24%', '18%', '15%', '11%'],
+            textposition: 'outside'
+        }];
+        
+        const delayLayout = {
+            title: 'Delay Causes Distribution',
+            xaxis: {title: ''},
+            yaxis: {title: 'Percentage of Total Delays', range: [0, 40]},
+            height: 400,
+            margin: {t: 60}
+        };
+        
+        Plotly.newPlot('delayChart', delayData, delayLayout, {responsive: true});
+    </script>
+</body>
+</html>
+

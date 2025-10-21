@@ -1,0 +1,23 @@
+# Core Dashboard Framework
+dash>=2.14.0
+dash-bootstrap-components>=1.5.0
+plotly>=5.17.0
+
+# Data Processing
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Database (optional)
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Utilities
+python-dotenv>=1.0.0
+gunicorn>=21.2.0  # For deployment
+
+# Optional: Authentication
+dash-auth>=2.0.0
+
+# Data Generation (for demo)
+faker>=19.0.0
+
