@@ -181,7 +181,7 @@ app.layout = dbc.Container([
                     ], className="small mb-1"),
                     html.P([
                         html.I(className="fas fa-envelope me-2"),
-                        "brukd.consultant@gmail.com"
+                        "asbdansi9@gmail.com"
                     ], className="small mb-1"),
                 ])
             ], className="shadow-sm")
