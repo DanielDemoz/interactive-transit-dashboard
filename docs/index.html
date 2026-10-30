@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TTC Delay Dashboard | Subway delay analytics | Daniel S. Demoz</title>
+  <meta name="description" content="Where, when and why TTC subway delays happen. Built from every delay incident in City of Toronto Open Data, January 2025 to September 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.danieldemoz.com/kit/rai.css">
+</head>
+<body>
+  <div class="rai-top"><div class="wrap">
+    <span>Daniel S. Demoz · Responsible AI in practice</span>
+    <span><a href="https://www.danieldemoz.com/projects">All projects</a> &nbsp;·&nbsp; <a href="https://github.com/DanielDemoz/interactive-transit-dashboard">Code</a></span>
+  </div></div>
+
+  <header class="rai-hero"><div class="wrap">
+    <p class="eyebrow">TTC delay dashboard</p>
+    <h1>Where, when and why do TTC subway delays happen?</h1>
+    <p class="lead">Every subway delay incident on Lines 1, 2 and 4 from January 2025 to September 2026, from City of Toronto Open Data. No simulated numbers.</p>
+    <div class="chips">
+      <span class="chip status">Real data · no simulation</span>
+      <span class="chip">47,063 incidents</span>
+      <span class="chip">City of Toronto Open Data</span>
+      <span class="chip">Updated to Sep 2026</span>
+    </div>
+  </div></header>
+
+  <nav class="steps" aria-label="Sections"><div class="wrap">
+    <a href="#overview"><b>1</b>Overview</a>
+    <a href="#trend"><b>2</b>Trend</a>
+    <a href="#causes"><b>3</b>Causes</a>
+    <a href="#where"><b>4</b>Where and when</a>
+    <a href="#limits"><b>5</b>How to read</a>
+    <a href="#framework"><b>6</b>Reliable AI checklist</a>
+  </div></nav>
+
+  <main>
+    <section id="overview"><div class="wrap">
+      <h2>Overview</h2>
+      <p class="sub">Every subway delay incident the TTC logged from 2025-01-01 to 2026-09-30 on Lines 1, 2 and 4. Choose a line to filter every chart.</p>
+      <div class="field" style="margin-top:18px;max-width:520px"><label>Line</label><div class="seg" id="line"></div></div>
+      <div class="grid g3" id="kpis"></div>
+    </div></section>
+    <section id="trend" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+      <h2>Monthly trend</h2>
+      <p class="sub">Incidents per month, and the share that lasted more than 5 minutes.</p>
+      <div class="card" style="margin-top:18px"><div id="c-trend" style="height:340px"></div></div>
+      <div class="note info" id="trend-note"></div>
+    </div></section>
+    <section id="causes"><div class="wrap">
+      <h2>What causes the most lost time</h2>
+      <p class="sub">The 10 causes with the most delay minutes. Many short incidents can matter less than a few long ones.</p>
+      <div class="grid g2" style="margin-top:18px"><div class="card"><div id="c-causes" style="height:420px"></div></div><div class="card" style="overflow-x:auto"><h3>By cause type</h3><table class="t" id="t-groups"></table><p style="font-size:.85rem;color:var(--muted);margin-top:10px">Cause types follow the first letter of the TTC delay code.</p></div></div>
+    </div></section>
+    <section id="where" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+      <h2>Where and when</h2>
+      <p class="sub">Stations with the most incidents, and incidents by hour of day.</p>
+      <div class="grid g2" style="margin-top:18px"><div class="card"><div id="c-stations" style="height:380px"></div></div><div class="card"><div id="c-hours" style="height:380px"></div></div></div>
+    </div></section>
+    <section id="limits"><div class="wrap">
+      <h2>How to read this dashboard</h2>
+      <div class="grid g2" style="margin-top:18px"><div class="card"><h3>Known limits</h3><ul style="margin:0;padding-left:18px"><li>The data counts reported delay incidents. It does not measure on-time performance, crowding or ridership, so those are not shown.</li><li>About 65% of incidents are logged with 0 minutes of delay. They still count as incidents.</li><li>Station names are typed by hand. Spellings were grouped into stations. Incidents between stations or at yards are left out of the station chart.</li><li>852 records tagged with combined lines (for example "YU/BD") are left out so each incident counts once.</li></ul></div><div class="card"><h3>Good questions to ask</h3><ul style="margin:0;padding-left:18px"><li>Is a rise in incidents real, or a change in how they are logged?</li><li>Which causes are within the TTC's control, and which are not?</li><li>Do medical and security incidents need a different response than equipment faults?</li><li>Pair this view with ridership before comparing lines, because busier lines log more incidents.</li></ul></div></div>
+    </div></section>
+    <section id="framework" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+      <h2>Reliable AI checklist</h2>
+      <p class="sub">The six questions of the <a href="https://www.danieldemoz.com/#method">Reliable AI Adoption Framework</a>, answered for this project.</p>
+      <div class="fw" style="margin-top:18px">
+        <div class="card"><h3>Business problem</h3><p>Give planners one honest view of where and why subway delays happen, using only published data.</p></div>
+        <div class="card"><h3>Data readiness</h3><p>47,915 records from City of Toronto Open Data, Open Government Licence – Toronto. No personal information.</p></div>
+        <div class="card"><h3>Governance and risk</h3><p>Medical and security causes involve people. They are shown only as incident types, never as individual records.</p></div>
+        <div class="card"><h3>Technology and tools</h3><p>A Python script aggregates the records into one JSON file. The page draws charts from that file, so every number can be traced.</p></div>
+        <div class="card"><h3>People and adoption</h3><p>Plain labels and notes explain what each chart can and cannot show.</p></div>
+        <div class="card"><h3>Outcomes and monitoring</h3><p>Re-run the script when the City publishes new months, and check whether the logging practice has changed.</p></div>
+      </div>
+    </div></section>
+
+  </main>
+
+  <footer class="rai-foot"><div class="wrap">
+    <span>Built by Daniel S. Demoz · <a href="https://www.danieldemoz.com">danieldemoz.com</a></span>
+    <span>Data: City of Toronto Open Data, TTC Subway Delay Data · Open Government Licence – Toronto</span>
+  </div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>
+(async function(){
+  const D = await (await fetch('data.json')).json();
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString();
+  const pct = v => (v*100).toFixed(1) + '%';
+  const navy = '#172b38', copper = '#b87548', muted = '#566670';
+  const base = { margin:{l:50,r:20,t:30,b:50}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'DM Sans, sans-serif', size:12, color:navy}, legend:{orientation:'h', y:-0.2} };
+  const cfg = { responsive:true, displayModeBar:false };
+  let line = 'all';
+  const names = { all:'All lines', YU:'Line 1', BD:'Line 2', SHP:'Line 4' };
+  function seg(){ const el = $('line'); el.innerHTML='';
+    Object.entries(names).forEach(([k,t]) => { const b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-pressed', String(line===k)); b.onclick=()=>{line=k; seg(); draw();}; el.appendChild(b); }); }
+  function draw(){
+    const v = D.views[line], k = v.kpi;
+    $('kpis').innerHTML = [
+      [fmt(k.incidents), 'Delay incidents logged'],
+      [fmt(k.minutes), 'Total delay minutes'],
+      [pct(k.long_share), 'Lasted more than 5 minutes'],
+    ].map(([a,b]) => '<div class="card"><div class="big" style="font-size:2rem;color:var(--navy)">'+a+'</div><p class="label" style="margin:4px 0 0">'+b+'</p></div>').join('');
+    Plotly.react('c-trend', [
+      { x:v.months, y:v.monthly.n, type:'bar', name:'Incidents', marker:{color:navy} },
+      { x:v.months, y:v.monthly.long.map(x=>x*100), type:'scatter', mode:'lines+markers', name:'% over 5 min', yaxis:'y2', line:{color:copper, width:3} }
+    ], {...base, yaxis:{title:'Incidents'}, yaxis2:{title:'% over 5 min', overlaying:'y', side:'right', rangemode:'tozero', ticksuffix:'%'}, margin:{l:50,r:60,t:30,b:50}}, cfg);
+    const m = v.monthly, n = m.n.length;
+    const a = m.long.slice(0,12).reduce((s,x)=>s+x,0)/Math.min(12,n), b = m.long.slice(12).reduce((s,x)=>s+x,0)/Math.max(1,n-12);
+    const ia = m.n.slice(0,12).reduce((s,x)=>s+x,0)/Math.min(12,n), ib = m.n.slice(12).reduce((s,x)=>s+x,0)/Math.max(1,n-12);
+    $('trend-note').innerHTML = '<b>What the trend shows:</b> in 2025 an average month had ' + fmt(Math.round(ia)) + ' incidents and ' + pct(a) + ' lasted over 5 minutes. In January to September 2026: ' + fmt(Math.round(ib)) + ' incidents and ' + pct(b) + '. More incidents are being logged, but fewer of them are long.';
+    const c = v.causes.slice().reverse();
+    Plotly.react('c-causes', [{ x:c.map(x=>x.minutes), y:c.map(x=>(x.label.length>30?x.label.slice(0,28)+'…':x.label)+' ('+x.code+')'), type:'bar', orientation:'h', marker:{color:copper},
+      customdata:c.map(x=>[x.code,x.n,(x.long*100).toFixed(0)]), hovertemplate:'%{customdata[0]}<br>%{x:,} minutes · %{customdata[1]:,} incidents<br>%{customdata[2]}% over 5 min<extra></extra>' }],
+      {...base, margin:{l:250,r:20,t:20,b:40}, xaxis:{title:'Delay minutes'}}, cfg);
+    $('t-groups').innerHTML = '<tr><th>Cause type</th><th>Incidents</th><th>Minutes</th></tr>' + v.groups.filter(g=>g.group!=='Other').map(g => '<tr><td>'+g.group+'</td><td>'+fmt(g.n)+'</td><td>'+fmt(g.minutes)+'</td></tr>').join('');
+    const s = v.stations.slice().reverse();
+    Plotly.react('c-stations', [{ x:s.map(x=>x.n), y:s.map(x=>x.station), type:'bar', orientation:'h', marker:{color:navy}, hovertemplate:'%{y}<br>%{x:,} incidents<extra></extra>' }],
+      {...base, title:{text:'Top 10 stations by incidents', font:{size:14}}, margin:{l:140,r:20,t:40,b:40}}, cfg);
+    Plotly.react('c-hours', [{ x:v.hourly.hour, y:v.hourly.n, type:'bar', marker:{color:navy}, name:'Incidents' }],
+      {...base, title:{text:'Incidents by hour of day', font:{size:14}}, xaxis:{title:'Hour', dtick:3}, yaxis:{title:'Incidents'}}, cfg);
+  }
+  seg(); draw();
+})();
+</script>
+</body>
+</html>
